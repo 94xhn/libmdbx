@@ -1,13 +1,12 @@
 /// \copyright SPDX-License-Identifier: Apache-2.0
-/// \note Please refer to the COPYRIGHT file for explanations license change,
-/// credits and acknowledgments.
+/// \note Please refer to the COPYRIGHT file for explanation of license change, credits and acknowledgments.
 /// \author Леонид Юрьев aka Leonid Yuriev <leo@yuriev.ru> \date 2015-2026
 ///
 /// mdbx_dump.c - memory-mapped database dump tool
 ///
 
-/* clang-format off */
 #ifdef _MSC_VER
+/* clang-format off */
 #if _MSC_VER > 1800
 #pragma warning(disable : 4464) /* relative include path contains '..' */
 #endif
@@ -18,7 +17,7 @@
 /// \copyright SPDX-License-Identifier: Apache-2.0
 /// \author Леонид Юрьев aka Leonid Yuriev <leo@yuriev.ru> \date 2015-2026
 
-#define MDBX_BUILD_SOURCERY 88c386bbdd204c57844f5fc11aa514383ee0bc078c32896f04e27515d3213f73_v0_13_12_8_g1aac6ab7
+#define MDBX_BUILD_SOURCERY 815770b96983f70d8f547f410bcc2e5ddef793238b0ad209bca8df1f35f8e8d5_v0_13_12_15_ga729d19e
 
 #define LIBMDBX_INTERNALS
 #define MDBX_DEPRECATED
@@ -1345,7 +1344,7 @@ MDBX_MAYBE_UNUSED static inline int osal_ioring_prepare(osal_ioring_t *ior, size
 /*----------------------------------------------------------------------------*/
 /* libc compatibility stuff */
 
-#if (!defined(__GLIBC__) && __GLIBC_PREREQ(2, 1)) && (defined(_GNU_SOURCE) || defined(_BSD_SOURCE))
+#if (defined(__GLIBC__) && __GLIBC_PREREQ(2, 1)) && (defined(_GNU_SOURCE) || defined(_BSD_SOURCE))
 #define osal_asprintf asprintf
 #define osal_vasprintf vasprintf
 #else
@@ -2783,7 +2782,7 @@ typedef struct shared_lck {
   MDBX_ALIGNAS(MDBX_CACHELINE_SIZE) /* cacheline ----------------------------*/
 
 #if MDBX_LOCKING > 0
-  /* Readeaders table lock. */
+  /* Readers table lock. */
   osal_ipclock_t rdt_lock;
 #endif /* MDBX_LOCKING > 0 */
 
@@ -3607,7 +3606,6 @@ int main(int argc, char *argv[]) {
       return EXIT_SUCCESS;
     case 'l':
       list = true;
-      /*FALLTHROUGH*/;
       __fallthrough;
     case 'a':
       if (subname)
@@ -3817,6 +3815,7 @@ int main(int argc, char *argv[]) {
   switch (err) {
   case MDBX_NOTFOUND:
     err = MDBX_SUCCESS;
+    __fallthrough;
   case MDBX_SUCCESS:
     break;
   case MDBX_EINTR:
